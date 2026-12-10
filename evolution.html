@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How Breadcrumbs Evolved</title>
+<meta name="description" content="How Breadcrumbs changed during HackRift 2026.">
+<meta property="og:title" content="How Breadcrumbs Evolved">
+<meta property="og:description" content="How Breadcrumbs changed during HackRift 2026.">
+<meta property="og:image" content="cover.png">
+<link rel="stylesheet" href="assets/site.css">
+<style>
+
+.log{list-style:none;padding:0;display:grid;gap:16px}
+.log li{display:grid;grid-template-columns:90px minmax(0,1fr);gap:18px;background:var(--ink2);border-radius:14px;padding:18px}
+.log time{font-weight:800;color:var(--gold)}
+.log p{color:#dfe6ec;margin-top:4px}
+@media(max-width:520px){.log li{grid-template-columns:minmax(0,1fr);gap:4px}}
+</style>
+</head>
+<body>
+<nav class="sitenav" aria-label="Site">
+  <div class="wrap">
+    <a class="brand" href="index.html"><svg width="30" height="23" viewBox="0 0 200 150" aria-hidden="true"><path d="M20 80c0-38 36-62 80-62s80 24 80 62c0 10-6 16-14 18v34c0 8-6 12-14 12H48c-8 0-14-4-14-12V98c-8-2-14-8-14-18z" fill="#e9a646" stroke="#7a3f12" stroke-width="8"/><path d="M62 46c8 10 8 22 2 32M100 38c8 12 8 26 0 40M138 46c-8 10-8 22-2 32" stroke="#fff3d6" stroke-width="8" stroke-linecap="round" fill="none"/></svg><span>Bread<b>crumbs</b></span></a>
+    <div class="navlinks">
+      <a href="index.html">Explainers</a>
+      <a href="walkthrough.html">Walkthrough</a>
+      <a href="protect.html">Protect yourself</a>
+      <a href="slides.html">Slides</a>
+      <a href="map.html">How it works</a>
+      <a href="evolution.html" aria-current="page">How it evolved</a>
+    </div>
+    <div class="navright"><a href="https://github.com/ethancheang/hackrift-2026">GitHub ↗</a></div>
+  </div>
+</nav>
+
+<main class="wrap narrow">
+  <header class="page-head">
+    <p class="kicker">Build log</p>
+    <h1>How it <b>evolved.</b></h1>
+    <p class="lede">Four days at HackRift 2026, from the first commit to a campus you can walk.</p>
+  </header>
+  <ol class="log">
+    <li><time>7 Dec</time><div><h3>Footprint, the first prototype</h3><p>A walkable campus where strangers repeat what a fictional profile posted, with a scored debrief at the end.</p></div></li>
+    <li><time>8 Dec</time><div><h3>SIT Campus Heart</h3><p>A real campus layout with an animated crowd, lifts, bridges and the library. The debrief became cards ranked by harm, and an exposure meter appeared while you walk.</p></div></li>
+    <li><time>9 Dec</time><div><h3>Real search, real floor plan</h3><p>Exa search and page checks for live, source-backed findings. A second map followed the full SIT Punggol floor plan.</p></div></li>
+    <li><time>10 Dec</time><div><h3>Breadcrumbs ships</h3><p>Live self-search connected to the campus game. Themed classrooms, labs and lounges, plus Punggol Coast Mall, the MRT, Playmade and Luckin. Renamed Breadcrumbs and opened to every Singaporean, not just students.</p></div></li>
+  </ol>
+</main>
+<nav class="next wrap" aria-label="Pages"><a href="map.html">← How it works</a><a href="https://breadcrumbs-joc1.onrender.com/">Play Breadcrumbs →</a></nav>
+<footer class="site">
+  <div class="wrap">
+    <p>Breadcrumbs for HackRift 2026 at SIT Punggol. Every post leaves a trail.</p>
+    <p>Alex is a made-up player. The live game searches only for the person who plays and consents.</p>
+  </div>
+</footer>
+</body>
+</html>

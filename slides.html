@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Breadcrumbs Slides</title>
+<meta name="description" content="The Breadcrumbs pitch in 13 slides.">
+<meta property="og:title" content="Breadcrumbs Slides">
+<meta property="og:description" content="The Breadcrumbs pitch in 13 slides.">
+<meta property="og:image" content="cover.png">
+<link rel="stylesheet" href="assets/site.css">
+<style>
+
+.deck{position:relative;background:#000;border-radius:14px;overflow:hidden;border:1px solid var(--line)}
+.deck img{width:100%;aspect-ratio:16/9;object-fit:contain}
+.ctl{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:14px}
+.ctl button{background:var(--ink3);color:#fff;border:0;border-radius:10px;padding:12px 18px;font:700 16px "Segoe UI",sans-serif;cursor:pointer}
+.ctl button:disabled{opacity:.35;cursor:default}
+.thumbs{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:10px;margin-top:22px}
+.thumbs button{padding:0;border:2px solid transparent;border-radius:8px;overflow:hidden;background:none;cursor:pointer}
+.thumbs button[aria-current]{border-color:var(--gold)}
+</style>
+</head>
+<body>
+<nav class="sitenav" aria-label="Site">
+  <div class="wrap">
+    <a class="brand" href="index.html"><svg width="30" height="23" viewBox="0 0 200 150" aria-hidden="true"><path d="M20 80c0-38 36-62 80-62s80 24 80 62c0 10-6 16-14 18v34c0 8-6 12-14 12H48c-8 0-14-4-14-12V98c-8-2-14-8-14-18z" fill="#e9a646" stroke="#7a3f12" stroke-width="8"/><path d="M62 46c8 10 8 22 2 32M100 38c8 12 8 26 0 40M138 46c-8 10-8 22-2 32" stroke="#fff3d6" stroke-width="8" stroke-linecap="round" fill="none"/></svg><span>Bread<b>crumbs</b></span></a>
+    <div class="navlinks">
+      <a href="index.html">Explainers</a>
+      <a href="walkthrough.html">Walkthrough</a>
+      <a href="protect.html">Protect yourself</a>
+      <a href="slides.html" aria-current="page">Slides</a>
+      <a href="map.html">How it works</a>
+      <a href="evolution.html">How it evolved</a>
+    </div>
+    <div class="navright"><a href="https://github.com/ethancheang/hackrift-2026">GitHub ↗</a></div>
+  </div>
+</nav>
+
+<main class="wrap">
+  <header class="page-head">
+    <p class="kicker">The talk</p>
+    <h1>The <b>slide deck.</b></h1>
+    <p class="lede">Use the arrows, swipe, or the arrow keys.</p>
+  </header>
+  <div class="deck" id="deck"><img id="slide" src="slides/s1.jpg" alt="Slide 1 of 13"></div>
+  <div class="ctl"><button id="prev">← Back</button><span id="count" class="muted">1 / 13</span><button id="nextb">Next →</button></div>
+  <div class="thumbs" id="thumbs"><button data-i="0" aria-label="Slide 1"><img src="slides/s1.jpg" alt="" loading="lazy"></button><button data-i="1" aria-label="Slide 2"><img src="slides/s2.jpg" alt="" loading="lazy"></button><button data-i="2" aria-label="Slide 3"><img src="slides/s3.jpg" alt="" loading="lazy"></button><button data-i="3" aria-label="Slide 4"><img src="slides/s4.jpg" alt="" loading="lazy"></button><button data-i="4" aria-label="Slide 5"><img src="slides/s5.jpg" alt="" loading="lazy"></button><button data-i="5" aria-label="Slide 6"><img src="slides/s6.jpg" alt="" loading="lazy"></button><button data-i="6" aria-label="Slide 7"><img src="slides/s7.jpg" alt="" loading="lazy"></button><button data-i="7" aria-label="Slide 8"><img src="slides/s8.jpg" alt="" loading="lazy"></button><button data-i="8" aria-label="Slide 9"><img src="slides/s9.jpg" alt="" loading="lazy"></button><button data-i="9" aria-label="Slide 10"><img src="slides/s10.jpg" alt="" loading="lazy"></button><button data-i="10" aria-label="Slide 11"><img src="slides/s11.jpg" alt="" loading="lazy"></button><button data-i="11" aria-label="Slide 12"><img src="slides/s12.jpg" alt="" loading="lazy"></button><button data-i="12" aria-label="Slide 13"><img src="slides/s13.jpg" alt="" loading="lazy"></button></div>
+</main>
+<script>
+const N=13,img=document.getElementById('slide'),count=document.getElementById('count'),prev=document.getElementById('prev'),next=document.getElementById('nextb'),th=[...document.querySelectorAll('#thumbs button')];
+let i=Math.min(N-1,Math.max(0,(parseInt(location.hash.slice(1))||1)-1));
+function show(n){i=Math.min(N-1,Math.max(0,n));img.src='slides/s'+(i+1)+'.jpg';img.alt='Slide '+(i+1)+' of '+N;count.textContent=(i+1)+' / '+N;prev.disabled=i===0;next.disabled=i===N-1;th.forEach((b,k)=>b.toggleAttribute('aria-current',k===i));history.replaceState(null,'','#'+(i+1));}
+prev.onclick=()=>show(i-1);next.onclick=()=>show(i+1);th.forEach(b=>b.onclick=()=>show(+b.dataset.i));
+addEventListener('keydown',e=>{if(e.key==='ArrowRight')show(i+1);if(e.key==='ArrowLeft')show(i-1);});
+let x0=null;const d=document.getElementById('deck');d.addEventListener('touchstart',e=>x0=e.touches[0].clientX,{passive:true});d.addEventListener('touchend',e=>{if(x0===null)return;const dx=e.changedTouches[0].clientX-x0;if(Math.abs(dx)>40)show(i+(dx<0?1:-1));x0=null;});
+show(i);
+</script>
+<nav class="next wrap" aria-label="Pages"><a href="protect.html">← Protect yourself</a><a href="map.html">How it works →</a></nav>
+<footer class="site">
+  <div class="wrap">
+    <p>Breadcrumbs for HackRift 2026 at SIT Punggol. Every post leaves a trail.</p>
+    <p>Alex is a made-up player. The live game searches only for the person who plays and consents.</p>
+  </div>
+</footer>
+</body>
+</html>

@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How Breadcrumbs Works</title>
+<meta name="description" content="Five steps from your name to the receipt: consent, public search, AI checks, the walk and the harm ranking.">
+<meta property="og:title" content="How Breadcrumbs Works">
+<meta property="og:description" content="Five steps from your name to the receipt: consent, public search, AI checks, the walk and the harm ranking.">
+<meta property="og:image" content="cover.png">
+<link rel="stylesheet" href="assets/site.css">
+<style>
+
+.flow{list-style:none;padding:0;display:grid;gap:0;margin-top:10px}
+.flow li{display:grid;grid-template-columns:52px minmax(0,1fr);gap:16px;position:relative;padding-bottom:26px}
+.flow li:not(:last-child)::after{content:"";position:absolute;left:25px;top:52px;bottom:0;width:2px;background:var(--line)}
+.dot{width:52px;height:52px;border-radius:50%;display:grid;place-items:center;font-weight:900;color:var(--ink);font-size:20px}
+.flow h3{margin-top:12px}
+.flow .what{margin-top:4px}
+.flow .rule{color:var(--muted);font-size:15px;margin-top:4px}
+</style>
+</head>
+<body>
+<nav class="sitenav" aria-label="Site">
+  <div class="wrap">
+    <a class="brand" href="index.html"><svg width="30" height="23" viewBox="0 0 200 150" aria-hidden="true"><path d="M20 80c0-38 36-62 80-62s80 24 80 62c0 10-6 16-14 18v34c0 8-6 12-14 12H48c-8 0-14-4-14-12V98c-8-2-14-8-14-18z" fill="#e9a646" stroke="#7a3f12" stroke-width="8"/><path d="M62 46c8 10 8 22 2 32M100 38c8 12 8 26 0 40M138 46c-8 10-8 22-2 32" stroke="#fff3d6" stroke-width="8" stroke-linecap="round" fill="none"/></svg><span>Bread<b>crumbs</b></span></a>
+    <div class="navlinks">
+      <a href="index.html">Explainers</a>
+      <a href="walkthrough.html">Walkthrough</a>
+      <a href="protect.html">Protect yourself</a>
+      <a href="slides.html">Slides</a>
+      <a href="map.html" aria-current="page">How it works</a>
+      <a href="evolution.html">How it evolved</a>
+    </div>
+    <div class="navright"><a href="https://github.com/ethancheang/hackrift-2026">GitHub ↗</a></div>
+  </div>
+</nav>
+
+<main class="wrap narrow">
+  <header class="page-head">
+    <p class="kicker">Under the hood</p>
+    <h1>From your name to <b>the receipt.</b></h1>
+    <p class="lede">Five steps. Code handles the rules. AI reads the pages. You decide what to change.</p>
+  </header>
+  <ol class="flow">
+    <li><div class="dot" style="background:var(--gold)">1</div><div><h3>Consent</h3><p class="what">You type your name and tick consent.</p><p class="rule">Nothing is searched until you agree. The search covers you only.</p></div></li>
+    <li><div class="dot" style="background:var(--slate)">2</div><div><h3>Public search</h3><p class="what">Exa searches public web pages for your name.</p><p class="rule">Only public pages. Each result keeps its link.</p></div></li>
+    <li><div class="dot" style="background:var(--slate)">3</div><div><h3>AI checks</h3><p class="what">Gemma, an open model run by Adaption, reads each page.</p><p class="rule">It decides whether the page is really about you and pulls out one fact. If unsure, a stranger asks you yes or no.</p></div></li>
+    <li><div class="dot" style="background:var(--red2)">4</div><div><h3>The walk</h3><p class="what">Strangers on the campus say each fact out loud.</p><p class="rule">Voices come from ElevenLabs through the server, so no key reaches your browser. The worst fact comes last.</p></div></li>
+    <li><div class="dot" style="background:var(--green)">5</div><div><h3>Receipt</h3><p class="what">Every fact is ranked by harm from 1 to 10.</p><p class="rule">Each shows its source and the steps to remove it. You choose keep or change. The session is then discarded.</p></div></li>
+  </ol>
+  <section class="block">
+    <h2>Built to <b>run</b></h2>
+    <div class="grid2">
+      <div class="tile"><b>Cheap per run</b>A few search calls, a small open model and short voice lines. Runs in any browser, nothing to install.</div>
+      <div class="tile"><b>Safe by design</b>Consent first, yourself only, sources shown, nothing stored after your walk.</div>
+      <div class="tile"><b>Three.js campus</b>SIT Punggol W3 and W5 with themed rooms on every floor, plus Punggol Coast Mall, the MRT, Playmade and Luckin.</div>
+      <div class="tile"><b>Open source</b>The game, server and tests are on <a href="https://github.com/ethancheang/hackrift-2026">GitHub</a>.</div>
+    </div>
+  </section>
+</main>
+<nav class="next wrap" aria-label="Pages"><a href="slides.html">← Slides</a><a href="evolution.html">How it evolved →</a></nav>
+<footer class="site">
+  <div class="wrap">
+    <p>Breadcrumbs for HackRift 2026 at SIT Punggol. Every post leaves a trail.</p>
+    <p>Alex is a made-up player. The live game searches only for the person who plays and consents.</p>
+  </div>
+</footer>
+</body>
+</html>

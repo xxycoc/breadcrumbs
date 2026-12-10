@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Walk with Alex</title>
+<meta name="description" content="Follow one player through Breadcrumbs, from typing a name to the final receipt.">
+<meta property="og:title" content="Walk with Alex">
+<meta property="og:description" content="Follow one player through Breadcrumbs, from typing a name to the final receipt.">
+<meta property="og:image" content="cover.png">
+<link rel="stylesheet" href="assets/site.css">
+<style>
+
+.step{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);gap:28px;align-items:center;padding:36px 0;border-top:1px solid var(--line)}
+.num{width:38px;height:38px;border-radius:50%;background:var(--gold);color:var(--ink);font-weight:900;display:grid;place-items:center;margin-bottom:12px}
+.step p{color:#dfe6ec;margin-top:8px}
+.said{display:grid;gap:14px;grid-template-columns:repeat(3,minmax(0,1fr));margin-top:18px}
+.card{background:var(--paper);color:var(--ink);border-radius:14px;padding:18px;border-left:8px solid var(--red)}
+.card .q{font-weight:700;font-size:18px}
+.card .src{margin-top:8px;font-size:14px;color:#6b4a3f}
+.card .fix{margin-top:10px;font-size:15px;padding-top:10px;border-top:1px dashed #d8c9b3}
+.card .fix b{color:#2e7d5b}
+.harm{display:inline-block;background:var(--red);color:#fff;font-size:12px;font-weight:800;padding:3px 9px;border-radius:99px;margin-bottom:8px}
+@media(max-width:760px){.step,.said{grid-template-columns:minmax(0,1fr)}}
+</style>
+</head>
+<body>
+<nav class="sitenav" aria-label="Site">
+  <div class="wrap">
+    <a class="brand" href="index.html"><svg width="30" height="23" viewBox="0 0 200 150" aria-hidden="true"><path d="M20 80c0-38 36-62 80-62s80 24 80 62c0 10-6 16-14 18v34c0 8-6 12-14 12H48c-8 0-14-4-14-12V98c-8-2-14-8-14-18z" fill="#e9a646" stroke="#7a3f12" stroke-width="8"/><path d="M62 46c8 10 8 22 2 32M100 38c8 12 8 26 0 40M138 46c-8 10-8 22-2 32" stroke="#fff3d6" stroke-width="8" stroke-linecap="round" fill="none"/></svg><span>Bread<b>crumbs</b></span></a>
+    <div class="navlinks">
+      <a href="index.html">Explainers</a>
+      <a href="walkthrough.html" aria-current="page">Walkthrough</a>
+      <a href="protect.html">Protect yourself</a>
+      <a href="slides.html">Slides</a>
+      <a href="map.html">How it works</a>
+      <a href="evolution.html">How it evolved</a>
+    </div>
+    <div class="navright"><a href="https://github.com/ethancheang/hackrift-2026">GitHub ↗</a></div>
+  </div>
+</nav>
+
+<main class="wrap">
+  <header class="page-head">
+    <p class="kicker">Walkthrough</p>
+    <h1>Walk with <b>Alex.</b></h1>
+    <p class="lede">Alex is a made-up player. Here is what happens from the moment they type their name to the moment they decide what to hide.</p>
+  </header>
+  <section class="step"><div><div class="num">1</div><h2>Type a name and agree</h2><p>The start screen asks for a first and last name and a consent tick. The search covers that person only, and Breadcrumbs asks again before anything is voiced.</p></div><figure><div class="shot"><img src="plaza.jpg" alt="The SIT Punggol plaza behind the start screen." loading="lazy"></div><figcaption>The SIT Punggol plaza behind the start screen.</figcaption></figure></section>
+  <section class="step"><div><div class="num">2</div><h2>The search runs while you walk</h2><p>Exa looks for public pages that mention the name. An AI model checks which pages are really about this person and pulls out one fact from each, keeping the link. If a page might be someone else with the same name, a stranger asks you: "Yes, that's me" or "No, not me".</p></div><figure><div class="shot"><img src="luckin.jpg" alt="Walk past Playmade and Luckin at Punggol Coast while the search runs." loading="lazy"></div><figcaption>Walk past Playmade and Luckin at Punggol Coast while the search runs.</figcaption></figure></section>
+  <section class="step"><div><div class="num">3</div><h2>Strangers walk up</h2><p>Each stranger says one thing the search found, in a Singaporean voice. The mildest comes first and the worst comes last, so the walk builds.</p></div><figure><div class="shot"><img src="encounter.jpg" alt="Outside SIT W3: "Alex, fourteen March your birthday right?"" loading="lazy"></div><figcaption>Outside SIT W3: "Alex, fourteen March your birthday right?"</figcaption></figure></section>
+  <section class="step"><div><div class="num">4</div><h2>Read the receipt</h2><p>The receipt ranks every find by how much harm a stranger could do with it, from 1 to 10. Each one shows where it was found and exactly how to remove it. Then you choose: keep it public or change it.</p></div><figure><div class="shot"><img src="debrief.jpg" alt="Alex's receipt: block number first, then the morning run." loading="lazy"></div><figcaption>Alex's receipt: block number first, then the morning run.</figcaption></figure></section>
+  <section class="block">
+    <h2>What the strangers <em>said</em></h2>
+    <p class="muted">Three things Alex posted without a second thought.</p>
+    <div class="said">
+      <div class="card"><span class="harm">Harm 7 / 10</span><div class="q">"Happy birthday! 14 March, right?"</div><div class="src">Found on: Facebook public About section</div><div class="fix"><b>Fix:</b> set your birthday to Only me, or hide the year.</div></div>
+      <div class="card"><span class="harm">Harm 8 / 10</span><div class="q">"You run along Punggol Waterway at 6:30, right?"</div><div class="src">Found on: public running app activities</div><div class="fix"><b>Fix:</b> make activities followers-only and hide where routes start and end.</div></div>
+      <div class="card"><span class="harm">Harm 9 / 10</span><div class="q">"You stay near Blk 123 Sengkang, right?"</div><div class="src">Found on: an Instagram story showing the block number</div><div class="fix"><b>Fix:</b> crop block numbers out and remove them from public highlights.</div></div>
+    </div>
+    <p class="lede" style="margin-top:22px">Alone, each is harmless. Together, a stranger knows where Alex lives, when Alex is alone outside, and what to say to sound like a friend.</p>
+  </section>
+</main>
+<nav class="next wrap" aria-label="Pages"><a href="index.html">← Explainers</a><a href="protect.html">Protect yourself →</a></nav>
+<footer class="site">
+  <div class="wrap">
+    <p>Breadcrumbs for HackRift 2026 at SIT Punggol. Every post leaves a trail.</p>
+    <p>Alex is a made-up player. The live game searches only for the person who plays and consents.</p>
+  </div>
+</footer>
+</body>
+</html>
