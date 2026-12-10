@@ -5,7 +5,7 @@ const PLAY = 'https://breadcrumbs-joc1.onrender.com/';
 const GH = 'https://github.com/ethancheang/hackrift-2026';
 const PAGES = [
   ['index.html', 'Explainers'], ['walkthrough.html', 'Walkthrough'], ['protect.html', 'Protect yourself'],
-  ['slides.html', 'Slides'], ['map.html', 'How it works'], ['evolution.html', 'How it evolved'],
+  ['slides.html', 'Slides'], ['map.html', 'How it works'],
 ];
 const LOAF = '<svg width="30" height="23" viewBox="0 0 200 150" aria-hidden="true"><path d="M20 80c0-38 36-62 80-62s80 24 80 62c0 10-6 16-14 18v34c0 8-6 12-14 12H48c-8 0-14-4-14-12V98c-8-2-14-8-14-18z" fill="#e9a646" stroke="#7a3f12" stroke-width="8"/><path d="M62 46c8 10 8 22 2 32M100 38c8 12 8 26 0 40M138 46c-8 10-8 22-2 32" stroke="#fff3d6" stroke-width="8" stroke-linecap="round" fill="none"/></svg>';
 
@@ -89,7 +89,6 @@ page('index.html', 'Breadcrumbs Explainers', 'Breadcrumbs: a 3D walk through SIT
     <a class="card c2" href="protect.html"><span class="k">Do this today</span><h2>Protect yourself</h2><p>Seven checks that take about ten minutes. Start with what shows where you are and when. Includes what to do if a caller knows too much.</p><span class="go"><span>Open the checklist</span><span>→</span></span></a>
     <a class="card c3" href="slides.html"><span class="k">The talk</span><h2>Slide deck</h2><p>The pitch in 13 slides: why harmless posts add up, what the game does, how the AI fits in, and why it can run beyond a hackathon.</p><span class="go"><span>Open the deck</span><span>→</span></span></a>
     <a class="card c4" href="map.html"><span class="k">Under the hood</span><h2>How it works</h2><p>Five steps from your name to the receipt: consent, public search, AI checks, the walk and the harm ranking. What each step uses and what it keeps.</p><span class="go"><span>Open the map</span><span>→</span></span></a>
-    <a class="card c5 wide" href="evolution.html"><span class="k">Build log</span><h2>How it evolved</h2><p>Four days from first commit to launch: Footprint became Breadcrumbs, a fictional profile became a live self-search, and the campus grew to include Punggol Coast next door.</p><span class="go"><span>Read how it evolved</span><span>→</span></span></a>
   </nav>
 
   <section class="facts" aria-label="Key facts">
@@ -243,27 +242,4 @@ page('map.html', 'How Breadcrumbs Works', 'Five steps from your name to the rece
   </section>
 </main>`);
 
-// ---------- Evolution ----------
-const LOG = [
-  ['7 Dec', 'Footprint, the first prototype', 'A walkable campus where strangers repeat what a fictional profile posted, with a scored debrief at the end.'],
-  ['8 Dec', 'SIT Campus Heart', 'A real campus layout with an animated crowd, lifts, bridges and the library. The debrief became cards ranked by harm, and an exposure meter appeared while you walk.'],
-  ['9 Dec', 'Real search, real floor plan', 'Exa search and page checks for live, source-backed findings. A second map followed the full SIT Punggol floor plan.'],
-  ['10 Dec', 'Breadcrumbs ships', 'Live self-search connected to the campus game. Themed classrooms, labs and lounges, plus Punggol Coast Mall, the MRT, Playmade and Luckin. Renamed Breadcrumbs and opened to every Singaporean, not just students.'],
-];
-page('evolution.html', 'How Breadcrumbs Evolved', 'How Breadcrumbs changed during HackRift 2026.', `
-.log{list-style:none;padding:0;display:grid;gap:16px}
-.log li{display:grid;grid-template-columns:90px minmax(0,1fr);gap:18px;background:var(--ink2);border-radius:14px;padding:18px}
-.log time{font-weight:800;color:var(--gold)}
-.log p{color:#dfe6ec;margin-top:4px}
-@media(max-width:520px){.log li{grid-template-columns:minmax(0,1fr);gap:4px}}`, `
-<main class="wrap narrow">
-  <header class="page-head">
-    <p class="kicker">Build log</p>
-    <h1>How it <b>evolved.</b></h1>
-    <p class="lede">Four days at HackRift 2026, from the first commit to a campus you can walk.</p>
-  </header>
-  <ol class="log">
-    ${LOG.map(([d, h, p]) => `<li><time>${d}</time><div><h3>${h}</h3><p>${p}</p></div></li>`).join('\n    ')}
-  </ol>
-</main>`);
 console.log('built', PAGES.length, 'pages');
